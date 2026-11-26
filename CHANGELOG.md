@@ -12,6 +12,8 @@ All notable changes are listed here. `Unreleased` is what `main` and the Docker 
 
 - `vehicle_data` for a car that falls asleep during the 9 minutes in which the sleep check is skipped (after it was last seen awake) now fails at once with `vehicle is sleeping` (HTTP 503, `result: false`), the message of every other sleeping car. Before, the request was retried and ended with `failed to perform handshake with vehicle (B): ...`. Clients that match on the old message, for example in evcc or Home Assistant, have to be adapted. With `allow_stale=true` this case is answered from the cache instead.
 
+- `vehicle_data` fails with `vehicle state check failed and wakeup not requested` (HTTP 503) instead of `vehicle sleep status unknown and wakeup not requested` when the sleep status could not be read over BLE. The old text contained "sleep", so clients that match on it, for example evcc, took a failed BLE check for a sleeping car and reported it as connected.
+
 ## 2.5.0 - 2026-10-19
 
 ### Upgrade notes

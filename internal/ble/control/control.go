@@ -586,7 +586,7 @@ func (bc *BleControl) TryConnectToVehicle(ctx context.Context, firstCommand *com
 								// Mark as awake after successful wakeup
 								bc.markVehicleAwake(firstCommand.Vin)
 							} else {
-								return nil, false, fmt.Errorf("vehicle sleep status unknown and wakeup not requested")
+								return nil, false, fmt.Errorf("vehicle state check failed and wakeup not requested")
 							}
 						} else {
 							sleepStatus := vs.GetVehicleSleepStatus().String()
@@ -620,7 +620,7 @@ func (bc *BleControl) TryConnectToVehicle(ctx context.Context, firstCommand *com
 										bc.markVehicleAwake(firstCommand.Vin)
 									}
 								} else {
-									return nil, false, fmt.Errorf("vehicle sleep status unknown and wakeup not requested")
+									return nil, false, fmt.Errorf("vehicle state check failed and wakeup not requested")
 								}
 							}
 						}
